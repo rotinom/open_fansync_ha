@@ -1,0 +1,143 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This FanSync account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the FanSync cloud",
+      "invalid_auth": "Invalid email or password",
+      "unknown": "Unexpected error",
+      "invalid_certificate": "The FanSync cloud's security certificate was rejected. If Fanimation's certificate is broken, untick \"Verify the cloud's certificate\" and try again."
+    },
+    "step": {
+      "user": {
+        "title": "Connect your FanSync account",
+        "description": "Sign in with the email and password you use in the FanSync phone app.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "verify_ssl": "Verify the cloud's certificate"
+        },
+        "data_description": {
+          "verify_ssl": "Leave this on. Turn it off only if setup fails because Fanimation's certificate is broken; the connection stays encrypted."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter your FanSync password",
+        "description": "The FanSync cloud rejected the password for {email}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    }
+  },
+  "entity": {
+    "fan": {
+      "numbered_fan": {
+        "name": "Fan {number}",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "normal": "Normal",
+              "fresh_air": "Fresh Air"
+            }
+          }
+        }
+      },
+      "fan": {
+        "name": "Fan",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "normal": "Normal",
+              "fresh_air": "Fresh Air"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light"
+      },
+      "numbered_light": {
+        "name": "Light {number}"
+      }
+    },
+    "switch": {
+      "home_shield": {
+        "name": "Home Shield"
+      },
+      "normalize_speed": {
+        "name": "Normalize speed"
+      },
+      "numbered_normalize_speed": {
+        "name": "Fan {number} normalize speed"
+      }
+    },
+    "sensor": {
+      "fault": {
+        "name": "Fault",
+        "state": {
+          "none": "No fault",
+          "unknown": "Unknown fault",
+          "code_250": "Parameter error",
+          "code_251": "Parameter length error",
+          "code_252": "Memory allocate failed",
+          "code_253": "Send error",
+          "code_254": "Unknown commands",
+          "code_255": "Unknown fields",
+          "code_256": "Too many entries",
+          "code_257": "Under voltage",
+          "code_258": "Over voltage",
+          "code_259": "Over current",
+          "code_260": "Under speed",
+          "code_261": "Over speed",
+          "code_262": "Stalled fault",
+          "code_263": "Open phase fault",
+          "code_264": "Chase max speed",
+          "code_265": "Over temperature",
+          "code_266": "EEPROM error",
+          "code_267": "Remote control did not learn",
+          "code_268": "Driver IC not response",
+          "code_269": "ACZ abnormal"
+        }
+      }
+    },
+    "number": {
+      "top_speed": {
+        "name": "Top speed"
+      },
+      "numbered_top_speed": {
+        "name": "Fan {number} top speed"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "How FanSync devices are read. Speed normalization is set per fan, under Configuration on each fan's device page.",
+        "data": {
+          "fast_poll": "Poll the device after a command",
+          "poll_interval": "Seconds between full reads (0 to turn off)",
+          "verify_ssl": "Verify the cloud's certificate",
+          "lightless_devices": "Fans with no light kit"
+        },
+        "data_description": {
+          "fast_poll": "Re-reads the device every half second until it reports the change, for up to about 3 seconds. Off: waits up to 10 seconds for the device to report the change itself.",
+          "poll_interval": "Devices report their changes as they happen. This full read only catches anything missed.",
+          "verify_ssl": "Turn off only if Fanimation's certificate is broken. The connection stays encrypted, but the server's identity is not checked. Changing this reconnects.",
+          "lightless_devices": "Hide the light of fans that report one but have none fitted. Fans marked as having no light in the FanSync app are hidden automatically."
+        }
+      }
+    }
+  },
+  "issues": {
+    "certificate_rejected": {
+      "title": "FanSync certificate rejected",
+      "description": "The FanSync cloud's security certificate failed verification, so {title} can't connect. This usually means Fanimation's certificate has expired or been misconfigured. To keep your fans working until they fix it, go to Settings > Devices & services > Fanimation FanSync (unofficial) > Configure and untick \"Verify the cloud's certificate\". Turn it back on once Fanimation has fixed their certificate."
+    }
+  }
+}

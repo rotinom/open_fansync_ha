@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run a local Home Assistant with this integration loaded, at http://localhost:8123
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+mkdir -p .dev-config
+ln -sfn "$PWD/custom_components" .dev-config/custom_components
+
+if [ ! -f .dev-config/configuration.yaml ]; then
+  cat > .dev-config/configuration.yaml <<'YAML'
+default_config:
+
+logger:
+  default: info
+  logs:
+    custom_components.open_fansync: debug
+YAML
+fi
+
+# open-fansync is installed from a sibling checkout (pip install -e ../fansync)
+# while a release is pending; don't let Home Assistant replace it from PyPI.
+exec .venv/bin/hass -c .dev-config --skip-pip-packages open-fansync

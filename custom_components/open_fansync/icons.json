@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "number": {
+      "top_speed": { "default": "mdi:speedometer" },
+      "numbered_top_speed": { "default": "mdi:speedometer" }
+    },
+    "switch": {
+      "normalize_speed": { "default": "mdi:arrow-expand-horizontal" },
+      "numbered_normalize_speed": { "default": "mdi:arrow-expand-horizontal" }
+    }
+  }
+}
