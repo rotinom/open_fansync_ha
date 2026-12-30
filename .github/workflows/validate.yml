@@ -3,8 +3,14 @@ name: Validate
 on:
   push:
   pull_request:
+  # Daily, to catch new validation rules and Home Assistant changes early.
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 * * *"
+  # Lets a run be started from the Actions tab, e.g. after changing topics.
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   hacs:
