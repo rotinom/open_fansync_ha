@@ -1,13 +1,24 @@
 {
   "domain": "open_fansync",
   "name": "Fanimation FanSync (unofficial)",
-  "codeowners": ["@rotinom"],
+  "categories": [
+    "climate.fans_ventilation",
+    "lighting.bulbs_lamps"
+  ],
+  "codeowners": [
+    "@rotinom"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/rotinom/open_fansync_ha",
   "integration_type": "hub",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/rotinom/open_fansync_ha/issues",
-  "loggers": ["open_fansync", "custom_components.open_fansync"],
-  "requirements": ["open-fansync==0.2.0"],
+  "loggers": [
+    "open_fansync",
+    "custom_components.open_fansync"
+  ],
+  "requirements": [
+    "open-fansync==0.2.0"
+  ],
   "version": "0.1.0"
 }
